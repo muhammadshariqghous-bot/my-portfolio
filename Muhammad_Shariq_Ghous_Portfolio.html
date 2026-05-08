@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Shariq Ghous | Portfolio</title>
+  <meta name="description" content="Modern freelance portfolio for Muhammad Shariq Ghous — software engineering student and creative graphic designer." />
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg2:#0b1730;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.09);
+      --text:#e9f0ff;
+      --muted:#a8b3cc;
+      --accent:#7c5cff;
+      --accent2:#27d7c4;
+      --line:rgba(255,255,255,.12);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,92,255,.25), transparent 35%),
+        radial-gradient(circle at right top, rgba(39,215,196,.18), transparent 28%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1180px, calc(100% - 32px)); margin:0 auto}
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(16px);
+      background: rgba(7,17,31,.55);
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.3px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 10px 30px rgba(124,92,255,.25);
+      color:#fff; font-weight:800;
+    }
+    .navlinks{display:flex; gap:20px; color:var(--muted); font-size:.95rem}
+    .navlinks a:hover{color:#fff}
+    .hero{
+      padding:72px 0 36px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:28px;
+      align-items:center;
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      color:#dce5ff;
+      font-size:.92rem;
+    }
+    .dot{width:8px; height:8px; border-radius:50%; background:var(--accent2); box-shadow:0 0 0 6px rgba(39,215,196,.15)}
+    h1{
+      margin:18px 0 14px;
+      font-size:clamp(2.6rem, 6vw, 5.1rem);
+      line-height:1.03;
+      letter-spacing:-.04em;
+    }
+    .grad{
+      background:linear-gradient(90deg, #fff, #b7c6ff 45%, #79ffd9 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .lead{
+      max-width:62ch;
+      color:var(--muted);
+      font-size:1.06rem;
+      line-height:1.8;
+      margin:0 0 26px;
+    }
+    .actions{display:flex; gap:14px; flex-wrap:wrap}
+    .btn{
+      padding:14px 20px;
+      border-radius:14px;
+      font-weight:700;
+      border:1px solid transparent;
+      transition:.25s ease;
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg, var(--accent), #9b7dff);
+      box-shadow:0 14px 35px rgba(124,92,255,.28);
+    }
+    .btn.ghost{
+      background:rgba(255,255,255,.05);
+      border-color:var(--line);
+      color:#f3f6ff;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .hero-card{
+      position:relative;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:24px;
+      overflow:hidden;
+    }
+    .hero-card::before,.hero-card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(20px);
+      opacity:.35;
+    }
+    .hero-card::before{width:160px;height:160px;background:var(--accent); right:-30px; top:-40px}
+    .hero-card::after{width:120px;height:120px;background:var(--accent2); left:-30px; bottom:-30px}
+    .profile{
+      position:relative;
+      z-index:1;
+      display:flex; flex-direction:column; gap:18px;
+      align-items:flex-start;
+    }
+    .avatar{
+      width:104px; height:104px; border-radius:28px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(124,92,255,.9), rgba(39,215,196,.85));
+      font-size:2.3rem; font-weight:900;
+      box-shadow:0 18px 45px rgba(0,0,0,.3);
+    }
+    .meta{
+      display:grid; gap:10px; width:100%;
+      color:var(--muted);
+    }
+    .meta .row{
+      display:flex; justify-content:space-between; gap:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.06);
+    }
+    section{padding:26px 0}
+    .section-title{
+      display:flex; justify-content:space-between; align-items:end; gap:16px;
+      margin-bottom:18px;
+    }
+    h2{
+      margin:0;
+      font-size:clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing:-.03em;
+    }
+    .section-title p{margin:0; color:var(--muted)}
+    .grid{
+      display:grid;
+      gap:18px;
+    }
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
+    .card{
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .service{
+      min-height:170px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .icon{
+      width:52px; height:52px; border-radius:16px;
+      display:grid; place-items:center;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:14px;
+      font-size:1.2rem;
+    }
+    .card h3{margin:0 0 10px}
+    .card p{margin:0; color:var(--muted); line-height:1.75}
+    .chips{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;
+    }
+    .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(255,255,255,.04);
+      color:#eef3ff;
+      font-size:.92rem;
+    }
+    .project{
+      position:relative;
+      overflow:hidden;
+      min-height:220px;
+    }
+    .project::after{
+      content:"";
+      position:absolute; inset:auto -40px -60px auto;
+      width:180px; height:180px; border-radius:50%;
+      background:radial-gradient(circle, rgba(124,92,255,.28), transparent 68%);
+    }
+    .project .label{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(39,215,196,.12);
+      border:1px solid rgba(39,215,196,.25);
+      color:#b8fff5;
+      font-size:.85rem;
+      margin-bottom:14px;
+    }
+    .project ul{
+      margin:14px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.8;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .stat{
+      text-align:center;
+      padding:20px 16px;
+    }
+    .stat strong{
+      display:block;
+      font-size:2rem;
+      margin-bottom:6px;
+    }
+    .contact{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .contact-box{
+      padding:28px;
+      border-radius:28px;
+      background:linear-gradient(135deg, rgba(124,92,255,.12), rgba(39,215,196,.08));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+    }
+    .footer{
+      padding:24px 0 38px;
+      color:var(--muted);
+      font-size:.92rem;
+      text-align:center;
+    }
+    .mini-list{
+      display:grid;
+      gap:12px;
+      margin-top:18px;
+    }
+    .mini-item{
+      display:flex; justify-content:space-between; gap:14px;
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.06);
+      color:#eef3ff;
+    }
+    .mini-item span{color:var(--muted)}
+    @media (max-width: 920px){
+      .hero, .contact, .grid.cols-3, .grid.cols-2, .stats{grid-template-columns:1fr}
+      .navlinks{display:none}
+      .hero{padding-top:44px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div>
+          <div>Muhammad Shariq Ghous</div>
+          <div style="font-size:.85rem;color:var(--muted);">Software Engineering • Freelance Designer</div>
+        </div>
+      </div>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="tag"><span class="dot"></span> Available for freelance work</div>
+        <h1>Creative <span class="grad">design</span> and smart <span class="grad">digital solutions</span>.</h1>
+        <p class="lead">
+          I am Muhammad Shariq Ghous, a software engineering student and creative graphic designer specializing in logos,
+          social media designs, branding, banners, flyers, and visual content that helps businesses look professional and attract clients.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:muhammadshariqghous@gmail.com">Hire Me</a>
+          <a class="btn ghost" href="#work">View My Work</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="profile">
+          <div class="avatar">M</div>
+          <div>
+            <h3 style="margin:0 0 6px;">Muhammad Shariq Ghous</h3>
+            <div style="color:var(--muted);">Modern portfolio for freelancing clients</div>
+          </div>
+          <div class="meta">
+            <div class="row"><span>Role</span><strong style="color:#fff;">Software Engineering Student</strong></div>
+            <div class="row"><span>Focus</span><strong style="color:#fff;">Graphic Design & Branding</strong></div>
+            <div class="row"><span>Email</span><strong style="color:#fff;">muhammadshariqghous@gmail.com</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>Professional, creative, and client-focused</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Who I am</h3>
+          <p>
+            I am a software engineering student with a strong interest in design and digital branding.
+            I create clean, modern, and attention-grabbing visuals for businesses, startups, and personal brands.
+            My goal is to help clients stand out with designs that are not only attractive but also effective.
+          </p>
+        </div>
+        <div class="card">
+          <h3>What I bring to clients</h3>
+          <p>
+            I combine creativity with technical thinking. That means I pay attention to detail, consistency, layout,
+            color balance, and branding quality. I also understand how to design content that looks good on social media
+            and supports business growth.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-title">
+        <h2>Services</h2>
+        <p>What I can do for your brand</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card service">
+          <div>
+            <div class="icon">✦</div>
+            <h3>Logo Design</h3>
+            <p>Unique logos that represent your brand identity with a modern and professional look.</p>
+          </div>
+        </div>
+        <div class="card service">
+          <div>
+            <div class="icon">◎</div>
+            <h3>Social Media Designs</h3>
+            <p>Eye-catching posts, story graphics, and promotional visuals for online marketing.</p>
+          </div>
+        </div>
+        <div class="card service">
+          <div>
+            <div class="icon">▣</div>
+            <h3>Branding Materials</h3>
+            <p>Complete visual identity support including banners, flyers, and branding layouts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <p>Technical + creative strengths</p>
+      </div>
+      <div class="card">
+        <div class="chips">
+          <span class="chip">C++</span>
+          <span class="chip">OOP</span>
+          <span class="chip">Graphic Design</span>
+          <span class="chip">Logo Design</span>
+          <span class="chip">Adobe Photoshop</span>
+          <span class="chip">CorelDRAW</span>
+          <span class="chip">Premiere Pro</span>
+          <span class="chip">Brand Identity</span>
+          <span class="chip">Social Media Graphics</span>
+          <span class="chip">Banner Design</span>
+          <span class="chip">Flyer Design</span>
+          <span class="chip">Typography</span>
+          <span class="chip">Layout Composition</span>
+          <span class="chip">Color Theory</span>
+          <span class="chip">Visual Storytelling</span>
+          <span class="chip">Client Communication</span>
+          <span class="chip">Creative Problem Solving</span>
+          <span class="chip">Attention to Detail</span>
+          <span class="chip">Responsive Web Portfolio Basics</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-title">
+        <h2>Featured Work</h2>
+        <p>Project-style showcase for clients</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card project">
+          <span class="label">Logo & Identity</span>
+          <h3>Brand Logo Package</h3>
+          <p>Minimal, memorable logo concepts designed for startup and personal branding.</p>
+          <ul>
+            <li>Clean modern logo concepts</li>
+            <li>Color and black/white versions</li>
+            <li>Brand-ready presentation</li>
+          </ul>
+        </div>
+        <div class="card project">
+          <span class="label">Social Media</span>
+          <h3>Instagram Post Campaign</h3>
+          <p>High-engagement promotional posts designed for online businesses and offers.</p>
+          <ul>
+            <li>Promo post templates</li>
+            <li>Story graphics</li>
+            <li>Consistent visual style</li>
+          </ul>
+        </div>
+        <div class="card project">
+          <span class="label">Marketing Design</span>
+          <h3>Flyer & Banner Design</h3>
+          <p>Modern advertising visuals made for events, services, and business promotions.</p>
+          <ul>
+            <li>Event flyers</li>
+            <li>Web banners</li>
+            <li>Print-ready layouts</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="stats">
+        <div class="card stat"><strong>03+</strong><span>Core Creative Services</span></div>
+        <div class="card stat"><strong>100%</strong><span>Client-Focused Approach</span></div>
+        <div class="card stat"><strong>Modern</strong><span>Visual Style</span></div>
+        <div class="card stat"><strong>Fast</strong><span>Delivery Mindset</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Let’s work together</p>
+      </div>
+      <div class="contact">
+        <div class="contact-box">
+          <h3>Need a logo, flyer, banner, or social media design?</h3>
+          <p style="color:var(--muted);line-height:1.8;">
+            I’m available for freelance projects and can help create polished visuals that make your brand look stronger and more professional.
+            Send me a message and let’s build something attractive and effective.
+          </p>
+          <div class="actions" style="margin-top:18px;">
+            <a class="btn primary" href="mailto:muhammadshariqghous@gmail.com">muhammadshariqghous@gmail.com</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Quick Info</h3>
+          <div class="mini-list">
+            <div class="mini-item"><strong>Name</strong><span>Muhammad Shariq Ghous</span></div>
+            <div class="mini-item"><strong>Education</strong><span>BS Software Engineering</span></div>
+            <div class="mini-item"><strong>Specialization</strong><span>Graphic Design & Branding</span></div>
+            <div class="mini-item"><strong>Style</strong><span>Modern & aesthetic</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container footer">
+    © 2026 Muhammad Shariq Ghous. Built for freelance work.
+  </div>
+</body>
+</html>
